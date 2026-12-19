@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عباقرة الجيل | القيم الإنسانية والوطنية في الشعر العربي الحديث</title>
+    <!-- تحميل الخطوط العربية الأصيلة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        parchment: '#FBF7F0',
+                        andalus: '#1B4332',
+                        heritage: '#9A7439',
+                        navyTrad: '#1E293B',
+                        ink: '#1A1A1A',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* إعدادات أساسية بطابع عربي أصيل */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FBF7F0;
+            color: #1A1A1A;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .font-poem {
+            font-family: 'Amiri', serif;
+        }
+
+        /* خلفية ديناميكية للشريحة الأولى */
+        #dynamic-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: #FBF7F0;
+            transition: background 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* زخرفة هندسية عربية ناعمة في الخلفية */
+        #arabesque-pattern {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.45;
+            background-image:
+                radial-gradient(circle at 25px 25px, rgba(154, 116, 57, 0.08) 2px, transparent 0),
+                linear-gradient(45deg, rgba(27, 67, 50, 0.025) 25%, transparent 25%, transparent 75%, rgba(27, 67, 50, 0.025) 75%, rgba(27, 67, 50, 0.025));
+            background-size: 50px 50px, 60px 60px;
+        }
+
+        /* نظام الشرائح التسع */
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 1.25rem 5.5rem 1.25rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.99);
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 0.55s;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            z-index: 10;
+        }
+
+        /* الكروت البيضاء النقية بلمسة تراثية ذهبية */
+        .arabic-card {
+            background: #FFFFFF;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(154, 116, 57, 0.22);
+            box-shadow: 0 14px 36px -12px rgba(27, 67, 50, 0.10),
+                        0 4px 12px -4px rgba(0, 0, 0, 0.03);
+            position: relative;
+        }
+
+        .arabic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 2rem;
+            left: 2rem;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #9A7439, #1B4332, transparent);
+            border-radius: 9999px;
+            opacity: 0.75;
+        }
+
+        /* تنسيق لوحة الأبيات الشعرية الأصيلة (صدر وعجز) */
+        .poem-panel {
+            background: linear-gradient(155deg, #1B4332 0%, #143326 60%, #0F261C 100%);
+            border: 2px solid #9A7439;
+            border-radius: 1.5rem;
+            color: #FBF7F0;
+            position: relative;
+            box-shadow: 0 18px 40px -12px rgba(27, 67, 50, 0.35);
+            overflow: hidden;
+        }
+
+        .poem-panel::after {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border: 1px solid rgba(154, 116, 57, 0.38);
+            border-radius: 1rem;
+            pointer-events: none;
+        }
+
+        .poem-panel.navy {
+            background: linear-gradient(155deg, #1E293B 0%, #151E2E 60%, #0F172A 100%);
+        }
+
+        .bayt-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        @media (max-width: 640px) {
+            .bayt-row {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 0.25rem;
+            }
+            .bayt-sep {
+                display: none;
+            }
+        }
+
+        /* حالة النص الفاتح عند اندماج الخلفية الداكنة في الشريحة الأولى */
+        .hero-dark-mode {
+            color: #FBF7F0 !important;
+        }
+        .hero-dark-mode .hero-muted {
+            color: rgba(251, 247, 240, 0.85) !important;
+        }
+        .hero-dark-mode .hero-badge {
+            background: rgba(255, 255, 255, 0.14) !important;
+            color: #FDE68A !important;
+            border-color: rgba(253, 230, 138, 0.35) !important;
+        }
+        .hero-dark-mode .member-btn {
+            background: rgba(255, 255, 255, 0.12) !important;
+            border-color: rgba(255, 255, 255, 0.28) !important;
+            color: #FBF7F0 !important;
+            backdrop-filter: blur(8px);
+        }
+        .hero-dark-mode .member-btn:hover,
+        .hero-dark-mode .member-btn.selected {
+            background: rgba(255, 255, 255, 0.26) !important;
+            border-color: #FDE68A !important;
+        }
+        .hero-dark-mode .supervisor-box {
+            background: rgba(255, 255, 255, 0.11) !important;
+            border-color: rgba(255, 255, 255, 0.26) !important;
+            color: #FBF7F0 !important;
+        }
+        .hero-dark-mode .image-frame {
+            border-color: rgba(255, 255, 255, 0.28) !important;
+            background: rgba(0, 0, 0, 0.28) !important;
+            box-shadow: 0 22px 52px rgba(0, 0, 0, 0.5) !important;
+        }
+
+        /* نقاط التنقل */
+        .dot-btn {
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background: rgba(154, 116, 57, 0.28);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            padding: 0;
+        }
+        .dot-btn.active {
+            width: 26px;
+            background: #1B4332;
+        }
+        .nav-bar-dark .dot-btn {
+            background: rgba(255, 255, 255, 0.35);
+        }
+        .nav-bar-dark .dot-btn.active {
+            background: #FDE68A;
+        }
+        .nav-bar-dark .nav-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+        .nav-bar-dark .nav-counter {
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .slide::-webkit-scrollbar { width: 6px; }
+        .slide::-webkit-scrollbar-track { background: transparent; }
+        .slide::-webkit-scrollbar-thumb { background: rgba(154, 116, 57, 0.28); border-radius: 9999px; }
+    </style>
+</head>
+<body>
+
+    <!-- طبقات الخلفية الديناميكية والزخرفة العربية -->
+    <div id="dynamic-bg"></div>
+    <div id="arabesque-pattern"></div>
+
+    <!-- شريط التقدم العلوي -->
+    <div class="fixed top-0 inset-x-0 h-1 z-50 bg-black/5">
+        <div id="progress-bar" class="h-full bg-gradient-to-l from-[#1B4332] via-[#9A7439] to-[#1B4332] transition-all duration-500" style="width: 11.11%;"></div>
+    </div>
+
+    <!-- نقاط التنقل الجانبية -->
+    <nav id="side-dots" class="hidden xl:flex fixed left-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-3 items-center"></nav>
+
+    <!-- حاوية الشرائح التسع -->
+    <main id="slides-container" class="relative w-full h-screen">
+
+        <!-- ===================================================== -->
+        <!-- الشريحة 1: صفحة التعريف (فريق عباقرة الجيل)            -->
+        <!-- ===================================================== -->
+        <section class="slide active" id="slide-1">
+            <div id="hero-wrapper" class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-4 transition-colors duration-500">
+                
+                <!-- القسم الأيمن -->
+                <div class="lg:col-span-7 space-y-6 text-right">
+                    <div class="space-y-3">
+                        <span class="hero-badge inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#1B4332]/10 text-[#1B4332] border border-[#9A7439]/30 transition-colors">
+                            المشروع رقم (3) • اللغة العربية والأدب الحديث • فريق عباقرة الجيل
+                        </span>
+                        <h1 class="font-poem text-3xl sm:text-5xl lg:text-[3.4rem] font-bold leading-tight">
+                            القيم الإنسانية والوطنية في الشعر العربي الحديث
+                        </h1>
+                        <p class="hero-muted text-[#4A433B] text-base sm:text-lg leading-relaxed max-w-2xl font-medium">
+                            تحليل نقدي وبلاغي لخمس قصائد حديثة في قضايا الحرية، والانتماء، وبناء الأوطان.
+                        </p>
+                    </div>
+
+                    <!-- قائمة الطلاب الخمسة -->
+                    <div class="space-y-3">
+                        <h2 class="hero-muted text-xs sm:text-sm font-bold text-[#6B5C4A]">
+                            أعضاء الفريق (مرّر الماوس أو اضغط على الاسم لعرض الصورة)
+                        </h2>
+                        <div id="students-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <!-- تُولَّد عبر JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- خانة المدرس المشرف -->
+                    <div id="supervisor-card"
+                         role="button"
+                         tabindex="0"
+                         class="supervisor-box p-4 rounded-2xl border border-[#9A7439]/35 bg-white/90 backdrop-blur-sm transition-all duration-300 flex items-center justify-between gap-4 cursor-pointer hover:shadow-md">
+                        <div>
+                            <p class="hero-muted text-xs font-bold text-[#9A7439] mb-0.5">إشراف الأستاذة</p>
+                            <p class="text-lg sm:text-xl font-bold">أستاذة رضوى خالد</p>
+                        </div>
+                        <span class="text-xs px-3 py-1.5 rounded-full bg-[#FBF7F0] border border-[#9A7439]/30 text-[#1B4332] font-bold">
+                            عرض البطاقة
+                        </span>
+                    </div>
+                </div>
+
+                <!-- القسم الأيسر: إطار عرض الصورة -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                    <div id="preview-frame" class="image-frame w-full max-w-sm aspect-[3/4] max-h-[460px] rounded-3xl border-2 border-[#9A7439]/35 bg-white shadow-xl overflow-hidden flex flex-col items-center justify-center relative transition-all duration-500">
+                        
+                        <img id="member-image"
+                             src=""
+                             alt=""
+                             class="w-full h-full object-cover object-center opacity-0 scale-105 transition-all duration-500 absolute inset-0 pointer-events-none" />
+                        
+                        <div id="image-overlay-caption" class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 via-black/40 to-transparent text-white opacity-0 transition-opacity duration-500">
+                            <p id="caption-role" class="text-xs text-amber-200 font-semibold"></p>
+                            <p id="caption-name" class="text-xl font-bold"></p>
+                        </div>
+
+                        <div id="member-placeholder" class="p-8 text-center flex flex-col items-center justify-center gap-4 transition-opacity duration-300">
+                            <div class="w-20 h-20 rounded-full bg-[#FBF7F0] border border-[#9A7439]/35 flex items-center justify-center text-[#1B4332]">
+                                <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p id="placeholder-text" class="font-poem text-2xl font-bold text-[#1B4332]">فريق عباقرة الجيل</p>
+                                <p class="text-sm text-[#6B5C4A] mt-1">مرّر الماوس على أي اسم لعرض صورته</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- الشريحة 2: مقدمة المشروع والسؤال الرئيسي               -->
+        <!-- الكارت يمين | اللوحة الفنية النصية يسار                -->
+        <!-- ===================================================== -->
+        <section class="slide" id="slide-2">
+            <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-4">
+                
+                <!-- الكارت على اليمين -->
+                <div class="lg:col-span-7 arabic-card p-6 sm:p-8 lg:p-10 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-[#1B4332] text-white font-bold flex items-center justify-center text-sm shadow-sm">2</span>
+                        <h2 class="font-poem text-2xl sm:text-3xl font-bold text-[#1A1A1A]">مقدمة المشروع والسؤال الرئيسي</h2>
+                    </div>
+                    <p class="text-[#1A1A1A] text-base leading-loose">
+                        لم يكن الشعر العربي الحديث مجرد فن جمالي يُعنى بتنميق الألفاظ وموسيقى القوافي، بل كان منذ أواخر القرن التاسع عشر طوال القرن العشرين <strong>مرآةً حيةً لضمير الأمة ووجدانها</strong>، نهض خلالها الشعراء بدور طليعي في إيقاظ الوعي الجمعي والدفاع عن الكرامة الإنسانية.
+                    </p>
+                    <p class="text-[#4A433B] text-sm sm:text-base leading-relaxed">
+                        يستعرض هذا الملف خمس قصائد حديثة تمثل مدارس شعرية متنوعة: <strong>مدرسة الإحياء والبعث</strong>، مرورًا بـ<strong>التيار الرومانسي الثائر</strong>، وصولًا إلى <strong>شعر التفعيلة والمقاومة المعاصر</strong>.
+                    </p>
+                    <div class="p-5 rounded-2xl bg-[#FBF7F0] border-r-4 border-[#9A7439] space-y-1.5">
+                        <p class="text-xs font-bold text-[#9A7439]">السؤال الرئيسي للمشروع</p>
+                        <p class="font-poem text-[#1A1A1A] font-bold text-lg sm:text-xl leading-relaxed">
+                            «كيف عبر شعراء العصر الحديث مثل أحمد شوقي وحافظ إبراهيم ومحمود درويش وغيرهم عن قضايا الحرية، والانتماء، وبناء الأوطان، وكيف أسهم السياق التاريخي والصور البلاغية في تعميق هذه القيم؟»
+                        </p>
+                    </div>
+                </div>
+
+                <!-- اللوحة الفنية النصية على اليسار -->
+                <div class="lg:col-span-5 flex items-center justify-center">
+                    <div class="poem-panel w-full p-8 sm:p-10 text-center space-y-6">
+                        <p class="text-xs tracking-widest text-amber-300/90 font-bold">ركائز الشعر العربي الحديث</p>
+                        <div class="space-y-4 font-poem">
+                            <div class="p-3.5 rounded-2xl bg-white/10 border border-[#9A7439]/40">
+                                <p class="text-2xl sm:text-3xl font-bold text-amber-200">الحُـرِّيَّـة</p>
+                                <p class="font-cairo text-xs text-white/80 mt-1">مقاومة الاستعمار وإرادة الشعوب في الحياة</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white/10 border border-[#9A7439]/40">
+                                <p class="text-2xl sm:text-3xl font-bold text-amber-200">الانتِـمـاء</p>
+                                <p class="font-cairo text-xs text-white/80 mt-1">الوفاء للوطن والتمسك بالهوية العربية</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white/10 border border-[#9A7439]/40">
+                                <p class="text-2xl sm:text-3xl font-bold text-amber-200">بناءُ الأوطان</p>
+                                <p class="font-cairo text-xs text-white/80 mt-1">استنهاض الهمم والعدالة الاجتماعية</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- الشريحة 3: القصيدة الأولى (أحمد شوقي - غربة وحنين)     -->
+        <!-- لوحة الأبيات يمين | الكارت يسار                        -->
+        <!-- ===================================================== -->
+        <section class="slide" id="slide-3">
+            <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-4">
+                
+                <!-- لوحة الأبيات على اليمين -->
+                <div class="lg:col-span-5 order-2 lg:order-1 poem-panel p-6 sm:p-8 text-center flex flex-col justify-center space-y-5">
+                    <div>
+                        <span class="text-xs font-bold text-amber-300 bg-white/10 px-3 py-1 rounded-full">الإحياء والبعث</span>
+                        <h3 class="font-poem text-2xl font-bold text-white mt-3">غربة وحنين</h3>
+                        <p class="text-xs text-amber-200/90 mt-1">أمير الشعراء • أحمد شوقي</p>
+                    </div>
+                    <div class="space-y-4 font-poem text-lg sm:text-xl leading-relaxed text-amber-50 border-y border-[#9A7439]/40 py-5">
+                        <div class="bayt-row">
+                            <span>وَسَلَا مِصْرَ هَلْ سَلَا القَلْبُ عَنْهَا</span>
+                            <span class="bayt-sep text-[#9A7439]">✦</span>
+                            <span>أَوْ أَسَا جُرْحَهُ الزَّمَانُ الْمُؤَسِّي</span>
+                        </div>
+                        <div class="bayt-row">
+                            <span>وَطَنِي لَوْ شُغِلْتُ بِالخُلْدِ عَنْهُ</span>
+                            <span class="bayt-sep text-[#9A7439]">✦</span>
+                            <span>نَازَعَتْنِي إِلَيْهِ فِي الخُلْدِ نَفْسِي</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-white/75">القيمة المحورية: <strong class="text-amber-200">الانتماء والوفاء للوطن</strong></p>
+                </div>
+
+                <!-- الكارت التحليلي على اليسار -->
+                <div class="lg:col-span-7 order-1 lg:order-2 arabic-card p-6 sm:p-8 lg:p-9 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-[#9A7439] text-white font-bold flex items-center justify-center text-sm shadow-sm">3</span>
+                        <h2 class="font-poem text-2xl font-bold text-[#1A1A1A]">القصيدة الأولى: «وطني لو شُغلتُ بالخلد عنه»</h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-[#1A1A1A] leading-relaxed">
+                        <strong>السياق التاريخي والاجتماعي:</strong> نظمها أحمد شوقي في منفاه بإسبانيا (الأندلس) خلال سنوات الحرب العالمية الأولى بعد أن نفته سلطات الاحتلال البريطاني بسبب مواقفه الوطنية، فجاءت مشبعة بلوعة الغربة وحرارة الانتماء.
+                    </p>
+                    <div class="space-y-2.5 text-sm text-[#333333]">
+                        <h3 class="font-bold text-[#1B4332]">الصور البلاغية والمحسنات البديعية:</h3>
+                        <ul class="space-y-2 bg-[#FBF7F0] p-4 rounded-2xl border border-[#9A7439]/15">
+                            <li><strong>• الاستعارة المكنية في «سلا مصر»:</strong> شبه مصر بإنسان يُسأل ويُخاطب لإبراز تشخيص الوطن.</li>
+                            <li><strong>• الجناس التام في «سلا / سلا»:</strong> الأولى بمعنى (اسألا) والثانية بمعنى (نسي)، يضفي جرساً موسيقياً قوياً.</li>
+                            <li><strong>• المبالغة المقبولة في «لو شُغلتُ بالخلد عنه»:</strong> تجسد قدسية الانتماء الوطني فوق كل نعيم.</li>
+                        </ul>
+                    </div>
+                    <p class="text-sm text-[#4A433B] leading-relaxed">
+                        <strong>الدلالة الفنية:</strong> تتجاوز القصيدة حدود الحنين الشخصي لتصبح نشيداً وطنياً خالداً يربط بين الهوية الفردية والانتماء الجمعي.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- الشريحة 4: القصيدة الثانية (حافظ إبراهيم)              -->
+        <!-- الكارت يمين | لوحة الأبيات يسار                        -->
+        <!-- ===================================================== -->
+        <section class="slide" id="slide-4">
+            <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-4">
+                
+                <!-- الكارت التحليلي على اليمين -->
+                <div class="lg:col-span-7 arabic-card p-6 sm:p-8 lg:p-9 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-[#1B4332] text-white font-bold flex items-center justify-center text-sm shadow-sm">4</span>
+                        <h2 class="font-poem text-2xl font-bold text-[#1A1A1A]">القصيدة الثانية: «مصر تتحدث عن نفسها»</h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-[#1A1A1A] leading-relaxed">
+                        <strong>السياق التاريخي والاجتماعي:</strong> برزت في مرحلة كانت مصر فيها تواجه التبعية والاحتلال البريطاني وتحتاج إلى استنهاض الهمم واستحضار تاريخها الحضاري لبث الثقة في نفوس أبنائها.
+                    </p>
+                    <div class="space-y-2.5 text-sm text-[#333333]">
+                        <h3 class="font-bold text-[#1B4332]">الصور البلاغية والمحسنات البديعية:</h3>
+                        <ul class="space-y-2 bg-[#FBF7F0] p-4 rounded-2xl border border-[#9A7439]/15">
+                            <li><strong>• الاستعارة المكنية في «مصر تتحدث عن نفسها»:</strong> أنطق الشاعر الوطن ليدافع عن مجده وحضارته.</li>
+                            <li><strong>• التشبيه البليغ في «أنا تاج العلاء»:</strong> شبه مصر بالتاج المرصع بالدرر للدلالة على ريادتها الحضارية.</li>
+                            <li><strong>• الكناية في «أبني قواعد المجد وحدي»:</strong> كناية عن العزيمة والاستقلال والاعتماد على الذات.</li>
+                        </ul>
+                    </div>
+                    <p class="text-sm text-[#4A433B] leading-relaxed">
+                        <strong>الدلالة الفنية:</strong> تجسد قيمة بناء الأوطان وربط الحاضر بالماضي المجيد لتحفيز الأجيال الحاضرة على العمل والوحدة والنهضة.
+                    </p>
+                </div>
+
+                <!-- لوحة الأبيات على اليسار -->
+                <div class="lg:col-span-5 poem-panel navy p-6 sm:p-8 text-center flex flex-col justify-center space-y-5">
+                    <div>
+                        <span class="text-xs font-bold text-amber-300 bg-white/10 px-3 py-1 rounded-full">الإحياء والبعث</span>
+                        <h3 class="font-poem text-2xl font-bold text-white mt-3">مصر تتحدث عن نفسها</h3>
+                        <p class="text-xs text-amber-200/90 mt-1">شاعر النيل • حافظ إبراهيم</p>
+                    </div>
+                    <div class="space-y-4 font-poem text-lg sm:text-xl leading-relaxed text-amber-50 border-y border-[#9A7439]/40 py-5">
+                        <div class="bayt-row">
+                            <span>وَقَفَ الخَلْقُ يَنْظُرُونَ جَمِيعاً</span>
+                            <span class="bayt-sep text-[#9A7439]">✦</span>
+                            <span>كَيْفَ أَبْنِي قَوَاعِدَ الْمَجْدِ وَحْدِي</span>
+                        </div>
+                        <div class="bayt-row">
+                            <span>أَنَا تَاجُ العَلَاءِ فِي مَفْرِقِ الشَّرْقِ</span>
+                            <span class="bayt-sep text-[#9A7439]">✦</span>
+                            <span>وَدُرَّاتُهُ فَرَائِدُ عِقْدِي</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-white/75">القيمة المحورية: <strong class="text-amber-200">بناء الأوطان والفخر الحضاري</strong></p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- الشريحة 5: القصيدة الثالثة (محمود درويش - بطاقة هوية)  -->
+        <!-- لوحة الأبيات يمين | الكارت يسار                        -->
+        <!-- ===================================================== -->
+        <section class="slide" id="slide-5">
+            <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-4">
+                
+                <!-- لوحة الأبيات على اليمين -->
+                <div class="lg:col-span-5 order-2 lg:order-1 poem-panel p-6 sm:p-8 text-center flex flex-col justify-center space-y-5">
+                    <div>
+                        <span class="text-xs font-bold text-amber-300 bg-white/10 px-3 py-1 rounded-full">شعر المقاومة</span>
+                        <h3 class="font-poem text-2xl font-bold text-white mt-3">سجل أنا عربي (بطاقة هوية)</h3>
+                        <p class="text-xs text-amber-200/90 mt-1">محمود درويش • 1964م</p>
+                    </div>
+                    <div class="space-y-4 font-poem text-lg sm:text-xl leading-relaxed text-amber-50 border-y border-[#9A7439]/40 py-5">
+                        <div class="bayt-row">
+                            <span>سَجِّلْ أَنَا عَرَبِي</span>
+                            <span class="bayt-sep text-[#9A7439]">✦</span>
+                            <span>وَرَقْمُ بِطَاقَتِي خَمْسُونَ أَلْفاً</span>
+                        </div>
+                        <div class="bayt-row">
+                            <span>وَأَطْفَالِي ثَمَانِيَةٌ</span>
+                            <span class="bayt-sep text-[#9A7439]">✦</span>
+                            <span>وَتَاسِعُهُمْ سَيَأْتِي بَعْدَ صَيْفٍ</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-white/75">القيمة المحورية: <strong class="text-amber-200">الهوية والكرامة الإنسانية</strong></p>
+                </div>
+
+                <!-- الكارت التحليلي على اليسار -->
+                <div class="lg:col-span-7 order-1 lg:order-2 arabic-card p-6 sm:p-8 lg:p-9 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-[#9A7439] text-white font-bold flex items-center justify-center text-sm shadow-sm">5</span>
+                        <h2 class="font-poem text-2xl font-bold text-[#1A1A1A]">القصيدة الثالثة: «سجل أنا عربي» (بطاقة هوية)</h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-[#1A1A1A] leading-relaxed">
+                        <strong>السياق التاريخي والاجتماعي:</strong> كُتبت عام 1964م في ظل ظروف قاسية عاشها الشعب الفلسطيني تحت الاحتلال، حيث حاولت السياسات الاستعمارية طمس الهوية العربية، فجاءت كوثيقة تتحدى التهميش وتعلن التمسك بالحياة.
+                    </p>
+                    <div class="space-y-2.5 text-sm text-[#333333]">
+                        <h3 class="font-bold text-[#1B4332]">الصور البلاغية والمحسنات البديعية:</h3>
+                        <ul class="space-y-2 bg-[#FBF7F0] p-4 rounded-2xl border border-[#9A7439]/15">
+                            <li><strong>• أسلوب الأمر في «سَجِّلْ!»:</strong> أمر غرضه التحدي وإثبات الذات والكرامة الإنسانية.</li>
+                            <li><strong>• الرمز والامتداد في «أطفالي ثمانية وتاسعهم سيأتي»:</strong> دلالة على استمرارية الحياة والأمل وعدم انقطاع الجذور.</li>
+                            <li><strong>• التكرار الموظف فنياً:</strong> تكرار «سجّل أنا عربي» يمنح القصيدة إيقاعاً خطابياً يشبه النبض الثابت.</li>
+                        </ul>
+                    </div>
+                    <p class="text-sm text-[#4A433B] leading-relaxed">
+                        <strong>الدلالة الفنية:</strong> تعكس تلاحم القيمة الوطنية مع القيمة الإنسانية الكونية، لتصبح رمزاً عالمياً للمقاومة الثقافية.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- الشريحة 6: القصيدة الرابعة (أبو القاسم الشابي)         -->
+        <!-- الكارت يمين | لوحة الأبيات يسار                        -->
+        <!-- ===================================================== -->
+        <section class="slide" id="slide-6">
+            <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-4">
+                
+                <!-- الكارت التحليلي على اليمين -->
+                <div class="lg:col-span-7 arabic-card p-6 sm:p-8 lg:p-9 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-[#1B4332] text-white font-bold flex items-center justify-center text-sm shadow-sm">6</span>
+                        <h2 class="font-poem text-2xl font-bold text-[#1A1A1A]">القصيدة الرابعة: «إرادة الحياة»</h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-[#1A1A1A] leading-relaxed">
+                        <strong>السياق التاريخي والاجتماعي:</strong> نظمها الشاعر التونسي أبو القاسم الشابي مطلع الثلاثينيات، حين كانت تونس وسائر الأقطار العربية ترزح تحت وطأة الاستعمار، فجاءت صرخة تحررية توقظ الشعوب من اليأس.
+                    </p>
+                    <div class="space-y-2.5 text-sm text-[#333333]">
+                        <h3 class="font-bold text-[#1B4332]">الصور البلاغية والمحسنات البديعية:</h3>
+                        <ul class="space-y-2 bg-[#FBF7F0] p-4 rounded-2xl border border-[#9A7439]/15">
+                            <li><strong>• الاستعارة التصريحية في «الليل» و«القيد»:</strong> شبه الظلم والاستعمار بالليل والقيد، وحذف المشبه لتكثيف المعنى.</li>
+                            <li><strong>• الاستعارة المكنية في «يستجيب القدر»:</strong> تصوير القدر بإنسان يلبي نداء الإرادة الحرة.</li>
+                            <li><strong>• الطباق المعنوي والتقابل:</strong> بين ظلمة الليل وإشراقة التحرر، وبين القيد وانكساره لإبراز حتمية الانتصار.</li>
+                        </ul>
+                    </div>
+                    <p class="text-sm text-[#4A433B] leading-relaxed">
+                        <strong>الدلالة الفنية:</strong> ترتقي القصيدة بقيمة الحرية إلى مستوى القانون الطبيعي الكوني؛ فهي ثمرة حتمية لإرادة الشعب.
+                    </p>
+                </div>
+
+                <!-- لوحة الأبيات على اليسار -->
+                <div class="lg:col-span-5 poem-panel navy p-6 sm:p-8 text-center flex flex-col justify-center space-y-5">
+                    <div>
+                        <span class="text-xs font-bold text-amber-300 bg-white/10 px-3 py-1 rounded-full">التيار الرومانسي</span>
+                        <h3 class="font-poem text-2xl font-bold text-white mt-3">إرادة الحياة</h3>
+                        <p class="text-xs text-amber-200/90 mt-1">أبو القاسم الشابي • تونس</p>
+                    </div>
+                    <div class="space-y-4 font-poem text-lg sm:text-xl leading-relaxed text-amber-50 border-y border-[#9A7439]/40 py-5">
+                        <div class="bayt-row">
+                            <span>إِذَا الشَّعْبُ يَوْماً أَرَادَ الحَيَاةَ</span>
+                            <span class="bayt-sep text-[#9A7439]">✦</span>
+                            <span>فَلَا بُدَّ أَنْ يَسْتَجِيبَ القَدَرْ</span>
+                        </div>
+                        <div class="bayt-row">
+                            <span>وَلَا بُدَّ لِلَّيْلِ أَنْ يَنْجَلِي</span>
+                            <span class="bayt-sep text-[#9A7439]">✦</span>
+                            <span>وَلَا بُدَّ لِلْقَيْدِ أَنْ يَنْكَسِرْ</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-white/75">القيمة المحورية: <strong class="text-amber-200">الحرية وإرادة الشعوب</strong></p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- الشريحة 7: القصيدة الخامسة (بدر شاكر السياب)           -->
+        <!-- لوحة الأبيات يمين | الكارت يسار                        -->
+        <!-- ===================================================== -->
+        <section class="slide" id="slide-7">
+            <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-4">
+                
+                <!-- لوحة الأبيات على اليمين -->
+                <div class="lg:col-span-5 order-2 lg:order-1 poem-panel p-6 sm:p-8 text-center flex flex-col justify-center space-y-5">
+                    <div>
+                        <span class="text-xs font-bold text-amber-300 bg-white/10 px-3 py-1 rounded-full">شعر التفعيلة</span>
+                        <h3 class="font-poem text-2xl font-bold text-white mt-3">أنشودة المطر</h3>
+                        <p class="text-xs text-amber-200/90 mt-1">بدر شاكر السياب • العراق</p>
+                    </div>
+                    <div class="space-y-4 font-poem text-lg sm:text-xl leading-relaxed text-amber-50 border-y border-[#9A7439]/40 py-5">
+                        <div class="bayt-row">
+                            <span>مَطَر ... مَطَر ... مَطَر</span>
+                            <span class="bayt-sep text-[#9A7439]">✦</span>
+                            <span>وَفِي العِرَاقِ جُوعْ</span>
+                        </div>
+                        <div class="bayt-row">
+                            <span>وَيَنْثُرُ الغِلَالَ فِيهِ مَوْسِمُ الحَصَادِ</span>
+                            <span class="bayt-sep text-[#9A7439]">✦</span>
+                            <span>لِتَشْبَعَ الغِرْبَانُ وَالجَرَادْ</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-white/75">القيمة المحورية: <strong class="text-amber-200">العدالة الاجتماعية والأمل</strong></p>
+                </div>
+
+                <!-- الكارت التحليلي على اليسار -->
+                <div class="lg:col-span-7 order-1 lg:order-2 arabic-card p-6 sm:p-8 lg:p-9 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-[#9A7439] text-white font-bold flex items-center justify-center text-sm shadow-sm">7</span>
+                        <h2 class="font-poem text-2xl font-bold text-[#1A1A1A]">القصيدة الخامسة: «أنشودة المطر»</h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-[#1A1A1A] leading-relaxed">
+                        <strong>السياق التاريخي والاجتماعي:</strong> من أبرز علامات شعر التفعيلة في خمسينيات القرن العشرين؛ عبّر فيها السياب عن ألم شعبه الذي يمتلك ثروات هائلة بينما يعاني الفقر وتبديد الموارد، داعياً للعدالة الاجتماعية.
+                    </p>
+                    <div class="space-y-2.5 text-sm text-[#333333]">
+                        <h3 class="font-bold text-[#1B4332]">الصور البلاغية والمحسنات البديعية:</h3>
+                        <ul class="space-y-2 bg-[#FBF7F0] p-4 rounded-2xl border border-[#9A7439]/15">
+                            <li><strong>• الرمز المزدوج في «المطر»:</strong> يجمع بين الخير والخصب والبعث الثوري، وبين الدموع والألم الإنساني.</li>
+                            <li><strong>• الاستعارة التصريحية في «الغربان والجراد»:</strong> صوّر المستغلين والفاسدين بالغربان والجراد لإبراز بشاعة الظلم.</li>
+                            <li><strong>• الطباق والمفارقة في «موسم الحصاد / جوع»:</strong> إبراز التناقض المؤلم بين وفرة الخيرات وحرمان أصحابها.</li>
+                        </ul>
+                    </div>
+                    <p class="text-sm text-[#4A433B] leading-relaxed">
+                        <strong>الدلالة الفنية:</strong> تؤكد أن التحرر الحقيقي لا يكتمل بالاستقلال السياسي وحده، بل بالعدالة الاجتماعية وحماية الإنسان.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- الشريحة 8: الجدول المقارن والخاتمة                     -->
+        <!-- ===================================================== -->
+        <section class="slide" id="slide-8">
+            <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto py-4">
+                
+                <!-- الجدول المقارن على اليمين -->
+                <div class="lg:col-span-7 arabic-card p-5 sm:p-6">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-8 h-8 rounded-xl bg-[#1B4332] text-white font-bold flex items-center justify-center text-sm">8</span>
+                        <h2 class="font-poem text-xl sm:text-2xl font-bold text-[#1A1A1A]">جدول مقارن للقصائد الخمس</h2>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-[#9A7439]/25">
+                        <table class="w-full text-right text-xs sm:text-sm">
+                            <thead class="bg-[#1B4332] text-white font-bold">
+                                <tr>
+                                    <th class="p-2.5">القصيدة والشاعر</th>
+                                    <th class="p-2.5">الاتجاه الشعري</th>
+                                    <th class="p-2.5">القيمة المحورية</th>
+                                    <th class="p-2.5">أبرز الصور</th>
+                                    <th class="p-2.5">السياق التاريخي</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-[#9A7439]/15 bg-white text-[#1A1A1A]">
+                                <tr>
+                                    <td class="p-2.5 font-bold">غربة وحنين<br><span class="text-xs font-normal text-gray-500">أحمد شوقي</span></td>
+                                    <td class="p-2.5">الإحياء والبعث</td>
+                                    <td class="p-2.5">الانتماء والوفاء</td>
+                                    <td class="p-2.5">استعارة مكنية، جناس تام</td>
+                                    <td class="p-2.5">المنفى في الأندلس</td>
+                                </tr>
+                                <tr class="bg-[#FBF7F0]">
+                                    <td class="p-2.5 font-bold">مصر تتحدث<br><span class="text-xs font-normal text-gray-500">حافظ إبراهيم</span></td>
+                                    <td class="p-2.5">الإحياء والبعث</td>
+                                    <td class="p-2.5">بناء الأوطان</td>
+                                    <td class="p-2.5">تشبيه بليغ، كناية</td>
+                                    <td class="p-2.5">استنهاض الهمم</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">بطاقة هوية<br><span class="text-xs font-normal text-gray-500">محمود درويش</span></td>
+                                    <td class="p-2.5">شعر المقاومة</td>
+                                    <td class="p-2.5">الهوية والكرامة</td>
+                                    <td class="p-2.5">أمر للتحدي، رمز، تكرار</td>
+                                    <td class="p-2.5">فلسطين 1964م</td>
+                                </tr>
+                                <tr class="bg-[#FBF7F0]">
+                                    <td class="p-2.5 font-bold">إرادة الحياة<br><span class="text-xs font-normal text-gray-500">أبو القاسم الشابي</span></td>
+                                    <td class="p-2.5">التيار الرومانسي</td>
+                                    <td class="p-2.5">الحرية وإرادة الشعوب</td>
+                                    <td class="p-2.5">استعارة تصريحية، طباق</td>
+                                    <td class="p-2.5">تونس (الثلاثينيات)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">أنشودة المطر<br><span class="text-xs font-normal text-gray-500">بدر شاكر السياب</span></td>
+                                    <td class="p-2.5">شعر التفعيلة</td>
+                                    <td class="p-2.5">العدالة الاجتماعية</td>
+                                    <td class="p-2.5">رمزية المطر، مفارقة</td>
+                                    <td class="p-2.5">العراق (الخمسينيات)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- الخاتمة على اليسار -->
+                <div class="lg:col-span-5 arabic-card p-6 sm:p-8 space-y-4">
+                    <h3 class="font-poem text-2xl font-bold text-[#1B4332]">الخاتمة (ملخص نقدي شامل)</h3>
+                    <p class="text-[#1A1A1A] text-sm sm:text-base leading-loose">
+                        يكشف هذا التحليل المقارن أن الشعر العربي الحديث شكّل سجلاً وجدانياً وفكرياً حياً لقضايا الحرية والانتماء وبناء الأوطان، ولم يكتفِ الشعراء برصد الواقع بل استخدموا اللغة العربية بكل طاقتها البلاغية لإعادة صياغة وعي الإنسان العربي.
+                    </p>
+                    <p class="text-[#4A433B] text-sm leading-loose bg-[#FBF7F0] p-4 rounded-xl border-r-4 border-[#9A7439]">
+                        إن <strong>التكامل بين السياق التاريخي والصورة الفنية</strong> هو السر الحقيقي في خلود هذه النصوص؛ فقد حوّلت الاستعارة والكناية والرمز والجناس القضايا السياسية والاجتماعية إلى صور نابضة بالحياة تدافع عن الكرامة الإنسانية.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- الشريحة 9: المصادر والمراجع (كارت في المنتصف فقط)      -->
+        <!-- ===================================================== -->
+        <section class="slide" id="slide-9">
+            <div class="w-full max-w-3xl mx-auto my-auto py-4">
+                <div class="arabic-card p-8 sm:p-10 space-y-6 text-right">
+                    <div class="text-center space-y-2 border-b border-[#9A7439]/20 pb-5">
+                        <span class="inline-block w-10 h-10 rounded-2xl bg-[#1B4332] text-white font-bold leading-10 text-base shadow-sm">9</span>
+                        <h2 class="font-poem text-2xl sm:text-3xl font-bold text-[#1A1A1A]">المصادر والمراجع</h2>
+                    </div>
+
+                    <ul class="space-y-3.5 text-[#1A1A1A] text-sm sm:text-base leading-relaxed">
+                        <li class="flex items-start gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#9A7439] mt-2 shrink-0"></span>
+                            <span><strong>أوراق المشروع البحثي:</strong> المشروع رقم (3) القيم الإنسانية والوطنية في الشعر العربي الحديث - تحليل خمس قصائد حديثة.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#9A7439] mt-2 shrink-0"></span>
+                            <span><strong>ديوان أحمد شوقي (الشوقيات):</strong> دار العودة، بيروت — قصيدة «غربة وحنين».</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#9A7439] mt-2 shrink-0"></span>
+                            <span><strong>ديوان حافظ إبراهيم:</strong> الهيئة المصرية العامة للكتاب، القاهرة — قصيدة «مصر تتحدث عن نفسها».</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#9A7439] mt-2 shrink-0"></span>
+                            <span><strong>الأعمال الكاملة لمحمود درويش:</strong> ديوان «أوراق الزيتون» — قصيدة بطاقة هوية (سجل أنا عربي).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#9A7439] mt-2 shrink-0"></span>
+                            <span><strong>ديوان أبو القاسم الشابي:</strong> «أغاني الحياة» — قصيدة «إرادة الحياة».</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#9A7439] mt-2 shrink-0"></span>
+                            <span><strong>ديوان بدر شاكر السياب:</strong> «أنشودة المطر»، دار العودة، بيروت.</span>
+                        </li>
+                    </ul>
+
+                    <div class="p-4 rounded-2xl bg-[#FBF7F0] border border-[#9A7439]/25 mt-4">
+                        <p class="text-xs font-bold text-[#9A7439] mb-1">إقرار استخدام الذكاء الاصطناعي</p>
+                        <p class="text-sm text-[#4A433B] leading-relaxed">
+                            تم استعمال الذكاء الاصطناعي في صياغة البحث وتنظيمه وتنسيقه، وتدقيق الأخطاء الإملائية والنحوية.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- شريط التنقل السفلي -->
+    <footer id="nav-bar" class="fixed bottom-4 inset-x-0 z-50 flex items-center justify-center px-4 pointer-events-none">
+        <div class="pointer-events-auto flex items-center gap-3 sm:gap-5 px-4 py-2.5 rounded-full bg-white/90 backdrop-blur-md shadow-lg border border-[#9A7439]/25 transition-all duration-500">
+            
+            <button id="prev-btn" class="nav-btn px-4 py-1.5 rounded-full text-sm font-bold border border-[#9A7439]/30 bg-white hover:bg-[#FBF7F0] text-[#1B4332] transition disabled:opacity-40 disabled:cursor-not-allowed">
+                السابق
+            </button>
+
+            <div id="dots-container" class="hidden sm:flex items-center gap-2"></div>
+
+            <span id="slide-counter" class="nav-counter text-sm font-bold text-[#4A433B] min-w-[44px] text-center">1 / 9</span>
+
+            <button id="next-btn" class="nav-btn px-4 py-1.5 rounded-full text-sm font-bold border border-[#1B4332] bg-[#1B4332] hover:bg-[#143326] text-white transition disabled:opacity-40 disabled:cursor-not-allowed">
+                التالي
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        /*
+         * بيانات أعضاء فريق "عباقرة الجيل" والمدرسة المشرفة
+         * لإضافة صور جديدة لاحقاً على GitHub Pages: ارفع الصورة واكتب اسمها في خاصية image
+         */
+        const students = [
+            {
+                id: 'ahmed-hany',
+                name: 'أحمد هاني',
+                role: 'طالب • فريق عباقرة الجيل',
+                image: 'AhmedHany.jpg',
+                bgGradient: 'linear-gradient(135deg, #4B5563 0%, #374151 50%, #1F2937 100%)',
+                isDark: true
+            },
+            {
+                id: 'ahmed-yasser',
+                name: 'أحمد ياسر',
+                role: 'طالب • فريق عباقرة الجيل',
+                image: 'AhmedYasser.jpeg',
+                bgGradient: 'radial-gradient(circle at 25% 25%, #7A5C36 0%, #4A3723 50%, #261D14 100%)',
+                isDark: true
+            },
+            {
+                id: 'ahmed-ehab',
+                name: 'أحمد إيهاب',
+                role: 'طالب • فريق عباقرة الجيل',
+                image: '',
+                placeholder: 'صورة الطالب أحمد إيهاب',
+                bgGradient: '#FBF7F0',
+                isDark: false
+            },
+            {
+                id: 'abdelrahman-sherif',
+                name: 'عبد الرحمن شريف',
+                role: 'طالب • فريق عباقرة الجيل',
+                image: '',
+                placeholder: 'صورة الطالب عبد الرحمن شريف',
+                bgGradient: '#FBF7F0',
+                isDark: false
+            },
+            {
+                id: 'hussein-ibrahim',
+                name: 'حسين إبراهيم',
+                role: 'طالب • فريق عباقرة الجيل',
+                image: '',
+                placeholder: 'صورة الطالب حسين إبراهيم',
+                bgGradient: '#FBF7F0',
+                isDark: false
+            }
+        ];
+
+        const supervisor = {
+            id: 'radwa-khaled',
+            name: 'أستاذة رضوى خالد',
+            role: 'المدرسة المشرفة على المشروع',
+            image: '', // أضف مسار صورة أستاذة رضوى خالد هنا مستقبلاً
+            placeholder: 'صورة أستاذة رضوى خالد',
+            bgGradient: '#FBF7F0',
+            isDark: false
+        };
+
+        const studentsGrid = document.getElementById('students-grid');
+        const supervisorCard = document.getElementById('supervisor-card');
+        const dynamicBg = document.getElementById('dynamic-bg');
+        const heroWrapper = document.getElementById('hero-wrapper');
+        const navBar = document.getElementById('nav-bar');
+        const memberImage = document.getElementById('member-image');
+        const memberPlaceholder = document.getElementById('member-placeholder');
+        const placeholderText = document.getElementById('placeholder-text');
+        const imageOverlayCaption = document.getElementById('image-overlay-caption');
+        const captionRole = document.getElementById('caption-role');
+        const captionName = document.getElementById('caption-name');
+
+        let activeMemberId = null;
+
+        function showMember(member) {
+            activeMemberId = member.id;
+            document.querySelectorAll('.member-btn').forEach(btn => {
+                btn.classList.toggle('selected', btn.dataset.id === member.id);
+            });
+
+            if (member.image) {
+                memberImage.src = member.image;
+                memberImage.alt = member.name;
+                memberImage.onload = () => {
+                    memberImage.classList.remove('opacity-0', 'scale-105');
+                    memberImage.classList.add('opacity-100', 'scale-100');
+                    memberPlaceholder.classList.add('opacity-0');
+                    imageOverlayCaption.classList.remove('opacity-0');
+                };
+                memberImage.onerror = () => showPlaceholderOnly(member);
+
+                captionRole.textContent = member.role;
+                captionName.textContent = member.name;
+
+                if (currentSlide === 0) {
+                    dynamicBg.style.background = member.bgGradient;
+                    toggleDarkUI(member.isDark);
+                }
+            } else {
+                showPlaceholderOnly(member);
+            }
+        }
+
+        function showPlaceholderOnly(member) {
+            memberImage.classList.add('opacity-0', 'scale-105');
+            memberImage.classList.remove('opacity-100', 'scale-100');
+            imageOverlayCaption.classList.add('opacity-0');
+            memberPlaceholder.classList.remove('opacity-0');
+            placeholderText.textContent = member.placeholder || `صورة ${member.name}`;
+
+            dynamicBg.style.background = '#FBF7F0';
+            toggleDarkUI(false);
+        }
+
+        function toggleDarkUI(isDark) {
+            heroWrapper.classList.toggle('hero-dark-mode', isDark);
+            navBar.firstElementChild.classList.toggle('nav-bar-dark', isDark);
+            if (isDark) {
+                navBar.firstElementChild.style.background = 'rgba(20, 26, 22, 0.52)';
+                navBar.firstElementChild.style.borderColor = 'rgba(255, 255, 255, 0.25)';
+            } else {
+                navBar.firstElementChild.style.background = '';
+                navBar.firstElementChild.style.borderColor = '';
+            }
+        }
+
+        students.forEach(student => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.id = student.id;
+            btn.className = 'member-btn px-4 py-3 rounded-2xl border border-[#9A7439]/30 bg-white text-[#1A1A1A] font-bold text-sm sm:text-base shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 text-center';
+            btn.textContent = student.name;
+
+            btn.addEventListener('mouseenter', () => showMember(student));
+            btn.addEventListener('click', () => showMember(student));
+            btn.addEventListener('focus', () => showMember(student));
+            studentsGrid.appendChild(btn);
+        });
+
+        supervisorCard.addEventListener('mouseenter', () => showMember(supervisor));
+        supervisorCard.addEventListener('click', () => showMember(supervisor));
+
+        /*
+         * نظام التنقل بين الشرائح التسع (Slides)
+         */
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const slideCounter = document.getElementById('slide-counter');
+        const dotsContainer = document.getElementById('dots-container');
+        const sideDots = document.getElementById('side-dots');
+        const progressBar = document.getElementById('progress-bar');
+        let currentSlide = 0;
+
+        slides.forEach((_, idx) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot-btn' + (idx === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', `الانتقال إلى الشريحة ${idx + 1}`);
+            dot.addEventListener('click', () => goToSlide(idx));
+            dotsContainer.appendChild(dot);
+
+            const sideDot = document.createElement('button');
+            sideDot.type = 'button';
+            sideDot.className = 'dot-btn' + (idx === 0 ? ' active' : '');
+            sideDot.setAttribute('aria-label', `الشريحة ${idx + 1}`);
+            sideDot.addEventListener('click', () => goToSlide(idx));
+            sideDots.appendChild(sideDot);
+        });
+
+        function goToSlide(index) {
+            if (index < 0 || index >= slides.length) return;
+
+            slides[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+
+            slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+            progressBar.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+
+            document.querySelectorAll('#dots-container .dot-btn').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+            document.querySelectorAll('#side-dots .dot-btn').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+
+            if (currentSlide !== 0) {
+                dynamicBg.style.background = '#FBF7F0';
+                toggleDarkUI(false);
+            } else {
+                const currentMember = [...students, supervisor].find(m => m.id === activeMemberId);
+                if (currentMember && currentMember.image && !memberImage.classList.contains('opacity-0')) {
+                    dynamicBg.style.background = currentMember.bgGradient;
+                    toggleDarkUI(currentMember.isDark);
+                }
+            }
+        }
+
+        prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+        nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') goToSlide(currentSlide + 1);
+            if (e.key === 'ArrowRight') goToSlide(currentSlide - 1);
+        });
+
+        goToSlide(0);
+    </script>
+</body>
+</html>
